@@ -1,0 +1,9 @@
+Package: com.tunombre.freefiremenu
+Name: FreeFire Menu
+Depends: mobilesubstrate, firmware (>= 13.0)
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Mod menu para Free Fire (ESP, Aimbot, FOV, Sliders)
+Maintainer: TuNombre
+Author: TuNombre
+Section: Tweaks
