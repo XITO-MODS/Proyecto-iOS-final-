@@ -13,7 +13,8 @@
 #define OFF_MATRIX          0x0
 #define OFF_CAMERA          0x0
 
-static const uint8_t sigMatrix[] = { 0x00, 0x00, 0x80, 0x3F };
+__attribute__((unused)) static const uint8_t sigMatrix[] = { 0x00, 0x00, 0x80, 0x3F };
+
 
 // ============================================================
 
