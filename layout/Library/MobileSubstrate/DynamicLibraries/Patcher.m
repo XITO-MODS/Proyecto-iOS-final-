@@ -1,3 +1,4 @@
+#import <simd/simd.h>
 #import "Patcher.h"
 #import <QuartzCore/QuartzCore.h>
 #import <objc/runtime.h>
