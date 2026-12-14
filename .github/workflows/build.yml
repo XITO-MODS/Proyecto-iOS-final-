@@ -28,7 +28,8 @@ jobs:
         run: |
           mkdir -p "$THEOS/sdks"
           git clone --depth 1 https://github.com/theos/sdks.git /tmp/theos-sdks
-          cp -r /tmp/theos-sdks/*.sdk "$THEOS/sdks/"
+          mv /tmp/theos-sdks/iPhoneOS*.sdk "$THEOS/sdks/"
+
 
 
       - name: Verify Theos
