@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-13
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -28,6 +28,13 @@ jobs:
           mkdir -p $THEOS/sdks
           curl -L -o /tmp/sdk.tar.xz https://github.com/theos/sdks/raw/master/iPhoneOS16.5.sdk.tar.xz
           tar -xf /tmp/sdk.tar.xz -C $THEOS/sdks
+
+      - name: Verify Theos
+        run: |
+          echo "THEOS=$THEOS"
+          ls $THEOS/sdks
+          which make
+          make --version
 
       - name: Build package
         run: |
