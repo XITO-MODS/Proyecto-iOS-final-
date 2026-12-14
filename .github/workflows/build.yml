@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-13
+    runs-on: macos-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -15,24 +15,25 @@ jobs:
       - name: Install dependencies
         run: |
           brew install ldid xz dpkg make
+          echo "$(brew --prefix make)/libexec/gnubin" >> "$GITHUB_PATH"
 
       - name: Install Theos
         run: |
-          export THEOS=$HOME/theos
-          git clone --recursive https://github.com/theos/theos.git $THEOS
-          echo "THEOS=$HOME/theos" >> $GITHUB_ENV
-          echo "$HOME/theos/bin" >> $GITHUB_PATH
+          export THEOS="$HOME/theos"
+          git clone --recursive https://github.com/theos/theos.git "$THEOS"
+          echo "THEOS=$THEOS" >> "$GITHUB_ENV"
+          echo "$THEOS/bin" >> "$GITHUB_PATH"
 
       - name: Download iOS SDK
         run: |
-          mkdir -p $THEOS/sdks
-          curl -L -o /tmp/sdk.tar.xz https://github.com/theos/sdks/raw/master/iPhoneOS16.5.sdk.tar.xz
-          tar -xf /tmp/sdk.tar.xz -C $THEOS/sdks
+          mkdir -p "$THEOS/sdks"
+          curl -fL -o /tmp/sdk.tar.xz https://github.com/theos/sdks/raw/master/iPhoneOS16.5.sdk.tar.xz
+          tar -xf /tmp/sdk.tar.xz -C "$THEOS/sdks"
 
       - name: Verify Theos
         run: |
           echo "THEOS=$THEOS"
-          ls $THEOS/sdks
+          ls "$THEOS/sdks"
           which make
           make --version
 
@@ -43,7 +44,9 @@ jobs:
       - name: Collect dylib
         run: |
           mkdir -p out
-          find .theos -name "FreeFireMenu.dylib" -exec cp {} out/ \;
+          DYLIB_PATH="$(find .theos -type f -name "FreeFireMenu.dylib" ! -path "*/debug/*" | head -n 1)"
+          test -n "$DYLIB_PATH"
+          cp "$DYLIB_PATH" out/FreeFireMenu.dylib
           cd out && zip -r FreeFireMenu-dylib.zip FreeFireMenu.dylib
 
       - name: Upload dylib
