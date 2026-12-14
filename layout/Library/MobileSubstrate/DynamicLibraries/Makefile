@@ -8,7 +8,7 @@ TWEAK_NAME = FreeFireMenu
 
 FreeFireMenu_FILES = Tweak.xm Menu.m Patcher.m
 FreeFireMenu_FRAMEWORKS = UIKit Foundation QuartzCore CoreGraphics
-FreeFireMenu_CFLAGS = -fobjc-arc -Wno-deprecated-declarations
+FreeFireMenu_CFLAGS = -fobjc-arc -Wno-deprecated-declarations -Wno-unused-const-variable -Wno-unused-variable
 
 include $(THEOS_MAKE_PATH)/tweak.mk
 
